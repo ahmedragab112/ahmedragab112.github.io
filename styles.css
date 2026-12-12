@@ -1,15 +1,15 @@
 @import url("assets/fonts/fonts.css");
 
 :root{
-  --bg:#0B0B0C;
-  --bg-raise:#121214;
-  --ink:#EFEBE3;
-  --muted:#9A9791;
-  --faint:#6C6A66;
-  --line:rgba(239,235,227,.13);
-  --line-soft:rgba(239,235,227,.07);
-  --accent:#E0512B;
-  --on-accent:#0B0B0C;
+  --bg:#0C1113;
+  --bg-raise:#131B1E;
+  --ink:#E5EAE7;
+  --muted:#8F9C9C;
+  --faint:#5F6B6B;
+  --line:rgba(229,234,231,.13);
+  --line-soft:rgba(229,234,231,.065);
+  --accent:#4FBFA5;
+  --on-accent:#07100E;
   --grain-op:.05;
   --grain-blend:screen;
   --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
@@ -364,16 +364,16 @@ section{position:relative}
 
 /* ---------- theme: light ---------- */
 html[data-theme="light"]{
-  --bg:#F4F0E8;
-  --bg-raise:#FCFAF4;
-  --ink:#17150F;
-  --muted:#565149;
-  --faint:#8B857A;
-  --line:rgba(23,21,15,.17);
-  --line-soft:rgba(23,21,15,.075);
-  --accent:#BE3F1C;
-  --on-accent:#FFF7F1;
-  --grain-op:.035;
+  --bg:#FFFFFF;
+  --bg-raise:#F2F3F2;
+  --ink:#0B0F0E;
+  --muted:#48524F;
+  --faint:#6F7977;
+  --line:rgba(11,15,14,.12);
+  --line-soft:rgba(11,15,14,.055);
+  --accent:#0E574C;
+  --on-accent:#F0FAF6;
+  --grain-op:.012;
   --grain-blend:multiply;
 }
 html[data-theme="light"] .phone{box-shadow:0 40px 70px -46px rgba(60,45,30,.55),inset 0 0 0 1px rgba(255,255,255,.10)}
@@ -384,14 +384,18 @@ html[data-theme="light"] .home img{box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
 .about{padding-block:clamp(44px,7vh,88px)}
 .about-grid{display:grid;grid-template-columns:.66fr 1fr;gap:clamp(26px,5vw,72px);align-items:center}
 .portrait{margin:0}
-.portrait img{
-  width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 14%;
-  filter:saturate(.94) contrast(1.03);
+.pframe{
+  position:relative;width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;
   box-shadow:0 30px 60px -46px rgba(0,0,0,.85);
   transition:transform 1.2s cubic-bezier(.16,.84,.24,1);
 }
-.js .portrait[data-reveal] img{transform:scale(1.045)}
-.js .portrait.is-in img{transform:scale(1)}
+.portrait img{
+  width:161.8%;height:auto;max-width:none;aspect-ratio:auto;position:absolute;left:-29.9%;top:-16.9%;
+  object-fit:initial;object-position:initial;border-radius:0;box-shadow:none;
+  filter:saturate(.94) contrast(1.03);
+}
+.js .portrait[data-reveal] .pframe{transform:scale(1.045)}
+.js .portrait.is-in .pframe{transform:scale(1)}
 .portrait figcaption{margin-top:12px;color:var(--faint)}
 .about .idx{color:var(--accent)}
 .about h2{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;margin-top:10px}
@@ -399,7 +403,7 @@ html[data-theme="light"] .home img{box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
 .about-copy p.body{margin-top:16px;color:var(--muted);max-width:58ch}
 @media (max-width:820px){
   .about-grid{grid-template-columns:1fr;gap:22px}
-  .portrait img{aspect-ratio:1/1;object-position:50% 12%}
+  .portrait img{aspect-ratio:auto;object-position:initial}
   .about h2{margin-top:6px}
 }
 
@@ -444,13 +448,13 @@ html[data-theme="light"] .home img{box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
 .home a.app-about:hover .ico{transform:translateY(-2px)}
 
 .about-app{
-  --ab-bg:#0C0C0E;--ab-panel:#151518;--ab-ink:#F1EEE7;--ab-muted:#8E8A83;--ab-line:rgba(241,238,231,.10);--ab-accent:#E0512B;
+  --ab-bg:#0F1618;--ab-panel:#162022;--ab-ink:#E9EEEB;--ab-muted:#8B9794;--ab-line:rgba(233,238,235,.10);--ab-accent:#4FBFA5;
   position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;
   background:var(--ab-bg);color:var(--ab-ink);
   transform:translateX(102%);opacity:0;pointer-events:none;
   transition:transform .46s cubic-bezier(.32,.72,0,1),opacity .28s ease;
 }
-html[data-theme="light"] .about-app{--ab-bg:#F6F2EB;--ab-panel:#FFFDF8;--ab-ink:#1A1813;--ab-muted:#7A756B;--ab-line:rgba(26,24,19,.10);--ab-accent:#BE3F1C}
+html[data-theme="light"] .about-app{--ab-bg:#FFFFFF;--ab-panel:#F4F5F5;--ab-ink:#0C1110;--ab-muted:#5C6664;--ab-line:rgba(12,17,16,.10);--ab-accent:#0E574C}
 .about-app.is-open{transform:none;opacity:1;pointer-events:auto}
 .about-app:focus{outline:none}
 .ab-nav{position:relative;display:flex;align-items:center;justify-content:center;height:30px;flex:none;border-bottom:1px solid var(--ab-line)}
