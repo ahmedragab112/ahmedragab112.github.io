@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,7 @@
 <meta property="og:image" content="https://ahmedragab112.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,7 +24,7 @@
 
 <header class="mast">
   <div class="wrap mast-inner">
-    <a class="mark" href="#top"><span class="ar">أحمد رجب</span><span class="lat">Ahmed Ragab Salah</span></a>
+    <a class="mark" href="#top"><span class="mark-name">Ahmed Ragab Salah</span></a>
     <nav aria-label="Sections">
       <a href="#apps">Apps</a>
       <a href="#numbers">Numbers</a>
@@ -31,32 +32,68 @@
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="cv" href="assets/ahmed-ragab-cv.pdf">CV · PDF</a>
+    <div class="mast-tools">
+      <button class="theme" id="themeBtn" type="button" aria-label="Switch to light mode" aria-pressed="false">
+        <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="theme-lbl">Dark</span>
+      </button>
+      <a class="cv" href="assets/ahmed-ragab-cv.pdf">CV · PDF</a>
+    </div>
   </div>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 </header>
 
 <main id="top">
   <section class="hero wrap">
     <div class="hero-grid">
       <div>
-        <p class="mono kicker"><span class="dot"></span> Flutter · Cairo · 3 yrs 6 mos in production</p>
-        <h1>I build the Flutter apps that run other people's <em>workdays</em>.</h1>
-        <p class="lede">Nursery registers in Riyadh. Legal consultations. Attendance clocks. Supplier orders. Sixteen apps on Google Play and the App Store, most of them Arabic-first, several of them on tablets.</p>
-        <div class="actions">
+        <p class="mono kicker" data-reveal><span class="dot"></span> Flutter · Cairo · 3 yrs 6 mos in production</p>
+        <h1 data-reveal style="--d:40ms">I build the Flutter apps that run other people's <em>workdays</em>.</h1>
+        <p class="lede" data-reveal style="--d:120ms">Nursery registers in Riyadh. Legal consultations. Attendance clocks. Supplier orders. Sixteen apps on Google Play and the App Store, most of them Arabic-first, several of them on tablets.</p>
+        <div class="actions" data-reveal style="--d:200ms">
           <a class="btn btn--solid" href="mailto:ahmed.ragab.salah16@gmail.com">Email me</a>
           <a class="btn" href="https://wa.me/201096626385">WhatsApp</a>
           <a class="btn" href="assets/ahmed-ragab-cv.pdf">CV, one page</a>
         </div>
       </div>
-      <div class="hero-device">
+      <div class="hero-device" data-reveal style="--d:80ms">
         <div class="phone " id="heroPhone">
         <div class="phone-screen">
           <div class="phone-notch" aria-hidden="true"></div>
           <div class="statusbar"><span data-clock>--:--</span><span class="sb-right"><span class="sb-bars"><i></i><i></i><i></i><i></i></span><span class="sb-batt"></span></span></div>
           <div class="screen-body"><div class="home">
-            <a href="#apps" data-jump="bedayaat"><img src="assets/icons/bedayaat.png" width="46" height="46" alt="Bedayaat"><span>Bedayaat</span></a><a href="#apps" data-jump="bedayatclass"><img src="assets/icons/bedayatclass.png" width="46" height="46" alt="Bedayat Class"><span>Bedayat Class</span></a><a href="#apps" data-jump="thqaa"><img src="assets/icons/thqaa.png" width="46" height="46" alt="Thqaa"><span>Thqaa</span></a><a href="#apps" data-jump="tedeal"><img src="assets/icons/tedeal.png" width="46" height="46" alt="Te-Deal"><span>Te-Deal</span></a><a href="#apps" data-jump="ma3ak"><img src="assets/icons/ma3ak.png" width="46" height="46" alt="Ma3ak"><span>Ma3ak</span></a><a href="#apps" data-jump="attndly"><img src="assets/icons/attndly.png" width="46" height="46" alt="Attndly"><span>Attndly</span></a><a href="#apps" data-jump="shaffaf"><img src="assets/icons/shaffaf.png" width="46" height="46" alt="Shaffaf"><span>Shaffaf</span></a><a href="#also"><span class="more">+9</span><span>more</span></a>
+            <a href="#apps" data-jump="bedayaat"><img src="assets/icons/bedayaat.png" width="46" height="46" alt="Bedayaat"><span>Bedayaat</span></a><a href="#apps" data-jump="bedayatclass"><img src="assets/icons/bedayatclass.png" width="46" height="46" alt="Bedayat Class"><span>Bedayat Class</span></a><a href="#apps" data-jump="thqaa"><img src="assets/icons/thqaa.png" width="46" height="46" alt="Thqaa"><span>Thqaa</span></a><a href="#apps" data-jump="tedeal"><img src="assets/icons/tedeal.png" width="46" height="46" alt="Te-Deal"><span>Te-Deal</span></a><a href="#apps" data-jump="ma3ak"><img src="assets/icons/ma3ak.png" width="46" height="46" alt="Ma3ak"><span>Ma3ak</span></a><a href="#apps" data-jump="attndly"><img src="assets/icons/attndly.png" width="46" height="46" alt="Attndly"><span>Attndly</span></a><a href="#apps" data-jump="shaffaf"><img src="assets/icons/shaffaf.png" width="46" height="46" alt="Shaffaf"><span>Shaffaf</span></a><a href="#" class="app-about" data-open-about aria-label="Open the About screen"><span class="ico"><img src="assets/portrait-square.jpg" width="34" height="34" alt=""></span><span>About</span></a><a href="#also"><span class="more">+9</span><span>more</span></a>
             <p class="cap">Tap an app</p>
           </div>
+          <div class="about-app" id="aboutApp" aria-hidden="true">
+              <div class="ab-nav">
+                <button class="ab-back" type="button" id="aboutBack" aria-label="Back to home screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</button>
+                <span class="ab-title">About</span>
+              </div>
+              <div class="ab-scroll">
+                <div class="ab-hero">
+                  <img class="ab-photo" src="assets/portrait.jpg" width="720" height="722" alt="Ahmed Ragab Salah">
+                  <p class="ab-name">Ahmed Ragab Salah</p>
+                  <p class="ab-role">Flutter developer</p>
+                </div>
+                <p class="ab-cap">Details</p>
+                <ul class="ab-list">
+                  <li><span>Based in</span><span>Cairo, Egypt</span></li>
+                  <li><span>Experience</span><span>3 yrs 6 mos</span></li>
+                  <li><span>Shipped</span><span>16 apps</span></li>
+                  <li><span>Stack</span><span>Flutter · Dart · Firebase</span></li>
+                </ul>
+                <p class="ab-cap">Contact</p>
+                <ul class="ab-list">
+                  <li><a href="https://wa.me/201096626385"><span>WhatsApp</span><span class="ab-go">›</span></a></li>
+                  <li><a href="mailto:ahmed.ragab.salah16@gmail.com"><span>Email</span><span class="ab-go">›</span></a></li>
+                  <li><a href="assets/ahmed-ragab-cv.pdf"><span>CV, PDF</span><span class="ab-go">›</span></a></li>
+                </ul>
+                <p class="ab-foot">Version 1.0 &middot; 2026</p>
+              </div>
+              <span class="ab-home-bar" aria-hidden="true"></span>
+            </div></div>
           <div class="dock" aria-label="Contact shortcuts">
               <a href="mailto:ahmed.ragab.salah16@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a>
               <a href="https://wa.me/201096626385" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 11.5a8 8 0 0 1-11.8 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/></svg></a>
@@ -78,6 +115,22 @@
       <div><b>Android, iOS, tablet</b><span>one codebase, per-device layouts</span></div>
     </div>
   </div>
+
+  <section id="about" class="wrap about">
+    <div class="about-grid">
+      <figure class="portrait" data-reveal>
+        <img src="assets/portrait.jpg" width="720" height="722" alt="Ahmed Ragab Salah, Flutter developer in Cairo" loading="lazy">
+        <figcaption class="mono">Cairo · 2026</figcaption>
+      </figure>
+      <div class="about-copy">
+        <p class="mono idx" data-reveal>00 / who</p>
+        <h2 data-reveal style="--d:60ms">Ahmed Ragab Salah</h2>
+        <p class="mono about-role" data-reveal style="--d:110ms">Flutter developer · Cairo, Egypt</p>
+        <p class="body" data-reveal style="--d:160ms">Three and a half years of commercial Flutter, mostly at Cairo House Development in Nasr City, building nursery, legal and commerce systems that schools and clinics use every morning. Part-time with Sesshat on REST and Firebase work.</p>
+        <p class="body" data-reveal style="--d:220ms">I learned the trade by shipping: sixteen apps on both stores, most of them Arabic-first, several of them on tablets where the layout has to be designed twice. The part I care about is what happens when an app meets real users and something breaks.</p>
+      </div>
+    </div>
+  </section>
 
   <section id="apps" class="wrap">
     <div class="shead">
@@ -175,10 +228,10 @@
       </div>
     </div>
     <div class="measures">
-      <div class="measure" data-reveal><div class="val">40%</div><div class="what">Lower crash rate</div><div class="where">Profiling, caching and cleanup on shipped apps</div></div>
-      <div class="measure" data-reveal style="--d:60ms"><div class="val">35%</div><div class="what">Shorter builds</div><div class="where">Codemagic pipelines, written and maintained by me</div></div>
-      <div class="measure" data-reveal style="--d:120ms"><div class="val">30%</div><div class="what">Fewer bug reports</div><div class="where">Bedayaat interface rework</div></div>
-      <div class="measure" data-reveal style="--d:180ms"><div class="val">25%</div><div class="what">Better attendance capture</div><div class="where">Attndly online check-in and check-out</div></div>
+      <div class="measure" data-reveal><div class="val" data-count="40" data-suffix="%">40%</div><div class="what">Lower crash rate</div><div class="where">Profiling, caching and cleanup on shipped apps</div></div>
+      <div class="measure" data-reveal style="--d:60ms"><div class="val" data-count="35" data-suffix="%">35%</div><div class="what">Shorter builds</div><div class="where">Codemagic pipelines, written and maintained by me</div></div>
+      <div class="measure" data-reveal style="--d:120ms"><div class="val" data-count="30" data-suffix="%">30%</div><div class="what">Fewer bug reports</div><div class="where">Bedayaat interface rework</div></div>
+      <div class="measure" data-reveal style="--d:180ms"><div class="val" data-count="25" data-suffix="%">25%</div><div class="what">Better attendance capture</div><div class="where">Attndly online check-in and check-out</div></div>
     </div>
   </section>
 

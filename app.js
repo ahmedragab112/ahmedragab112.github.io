@@ -1,7 +1,32 @@
 (function () {
   "use strict";
 
+  var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- theme ---------- */
+  var themeBtn = document.getElementById("themeBtn");
+  var meta = document.querySelector('meta[name="theme-color"]');
+
+  function setTheme(mode) {
+    root.setAttribute("data-theme", mode);
+    if (meta) meta.setAttribute("content", mode === "light" ? "#F4F0E8" : "#0B0B0C");
+    if (themeBtn) {
+      var light = mode === "light";
+      themeBtn.setAttribute("aria-pressed", light ? "true" : "false");
+      themeBtn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+      var lbl = themeBtn.querySelector(".theme-lbl");
+      if (lbl) lbl.textContent = light ? "Light" : "Dark";
+    }
+    try { localStorage.setItem("theme", mode); } catch (e) {}
+  }
+
+  setTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      setTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
+    });
+  }
 
   /* ---------- live clock in the phone status bars ---------- */
   function tick() {
@@ -17,9 +42,30 @@
   tick();
   setInterval(tick, 20000);
 
-  /* ---------- masthead + reveal + entry tracking, one scroll pass ---------- */
+  /* ---------- counters ---------- */
+  function runCount(el) {
+    var target = parseFloat(el.getAttribute("data-count"));
+    var suffix = el.getAttribute("data-suffix") || "";
+    if (isNaN(target)) return;
+    if (reduce) { el.textContent = target + suffix; return; }
+    var started = null;
+    var dur = 1200;
+    function frame(ts) {
+      if (started === null) started = ts;
+      var p = Math.min(1, (ts - started) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- masthead, reveals, counters, progress, parallax ---------- */
   var mast = document.querySelector(".mast");
-  var revealables = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+  var bar = document.getElementById("progressBar");
+  var heroDevice = document.querySelector(".hero-device");
+  var revealables = Array.prototype.slice.call(document.querySelectorAll("[data-reveal], .shead"));
+  var counters = Array.prototype.slice.call(document.querySelectorAll("[data-count]"));
   var entries = Array.prototype.slice.call(document.querySelectorAll(".entry[data-app]"));
   var rail = document.getElementById("railApp");
   var current = null;
@@ -32,7 +78,8 @@
 
   function pass() {
     queued = false;
-    if (mast) mast.classList.toggle("is-scrolled", window.scrollY > 12);
+    var y = window.scrollY;
+    if (mast) mast.classList.toggle("is-scrolled", y > 12);
 
     for (var i = revealables.length - 1; i >= 0; i--) {
       if (near(revealables[i])) {
@@ -41,16 +88,30 @@
       }
     }
 
+    for (var c = counters.length - 1; c >= 0; c--) {
+      if (near(counters[c], 0.95)) {
+        runCount(counters[c]);
+        counters.splice(c, 1);
+      }
+    }
+
+    if (bar) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max).toFixed(4) : 0) + ")";
+    }
+
+    if (heroDevice && !reduce) {
+      heroDevice.style.setProperty("--py", (-Math.min(16, y * 0.035)).toFixed(1) + "px");
+    }
+
     if (!entries.length || !rail) return;
     var mid = window.innerHeight * 0.5;
     var best = null;
     for (var j = 0; j < entries.length; j++) {
       var r = entries[j].getBoundingClientRect();
       if (r.top <= mid && r.bottom > mid) { best = entries[j]; break; }
-      if (r.top > mid && !best) { best = best || null; }
     }
     if (!best) {
-      /* between entries: keep the last one that is above the middle */
       for (var k = 0; k < entries.length; k++) {
         if (entries[k].getBoundingClientRect().top <= mid) best = entries[k];
       }
@@ -68,7 +129,7 @@
   window.addEventListener("resize", schedule);
 
   /* ---------- the app browser ---------- */
-  var slots, nameEl, dotsEl, timer;
+  var slots, nameEl, dotsEl, timer, hovering = false;
 
   function paint() {
     var shots = current.shots;
@@ -116,8 +177,8 @@
     if (timer) clearInterval(timer);
     if (reduce) return;
     timer = setInterval(function () {
-      if (current && near(rail.parentElement, 1)) step(1);
-    }, 4600);
+      if (!hovering && current && near(rail.parentElement, 1)) step(1);
+    }, 5200);
   }
 
   if (rail && entries.length) {
@@ -127,7 +188,10 @@
 
     select(entries[0], 0);
 
-    rail.parentElement.addEventListener("click", function () { step(1); });
+    var stage = rail.parentElement;
+    stage.addEventListener("click", function () { step(1); });
+    stage.addEventListener("mouseenter", function () { hovering = true; });
+    stage.addEventListener("mouseleave", function () { hovering = false; });
 
     entries.forEach(function (entry) {
       Array.prototype.forEach.call(entry.querySelectorAll("[data-shot-index]"), function (thumb) {
@@ -148,6 +212,33 @@
       });
     });
   }
+
+  /* ---------- about app inside the phone ---------- */
+  var aboutApp = document.getElementById("aboutApp");
+  var aboutBack = document.getElementById("aboutBack");
+
+  function openAbout(ev) {
+    if (ev) ev.preventDefault();
+    if (!aboutApp) return;
+    aboutApp.classList.add("is-open");
+    aboutApp.setAttribute("aria-hidden", "false");
+    aboutApp.setAttribute("tabindex", "-1");
+    aboutApp.focus({ preventScroll: true });
+  }
+
+  function closeAbout() {
+    if (!aboutApp) return;
+    aboutApp.classList.remove("is-open");
+    aboutApp.setAttribute("aria-hidden", "true");
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open-about]"), function (el) {
+    el.addEventListener("click", openAbout);
+  });
+  if (aboutBack) aboutBack.addEventListener("click", closeAbout);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeAbout();
+  });
 
   pass();
   window.addEventListener("load", pass);
